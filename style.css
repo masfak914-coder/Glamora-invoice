@@ -1,0 +1,282 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #f8f6f3;
+    color: #30242a;
+    font: 14px Arial, sans-serif;
+    --wine: #6a233f
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 2;
+    border-bottom: 1px solid #e7dfdb
+}
+
+.bar,
+main {
+    width: min(1160px, 93%);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.bar {
+    height: 80px
+}
+
+.brand {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font: bold 21px Georgia;
+    letter-spacing: 3px;
+    color: var(--wine)
+}
+
+.brand small {
+    display: block;
+    font: 10px Arial;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-top: 3px
+}
+
+button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: none;
+    color: var(--wine);
+    background: none;
+    font: bold 14px Arial;
+    padding: 14px 18px;
+    border-radius: 9px;
+    cursor: pointer
+}
+
+.primary {
+    background: var(--wine);
+    color: white
+}
+
+button:hover {
+    background: #eee5e7
+}
+
+.primary:hover {
+    background: #50152f
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1.06fr;
+    align-items: start;
+    gap: 4%;
+    padding: 35px 0 60px
+}
+
+h1 {
+    font: 38px Georgia;
+    margin: 0 0 22px;
+    color: #442233
+}
+
+section,
+.summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px
+}
+
+section {
+    padding: 24px;
+    background: white;
+    border: 1px solid #e8e2de;
+    border-radius: 16px;
+    margin-bottom: 18px
+}
+
+h2,
+.wide {
+    grid-column: 1/-1
+}
+
+h2 {
+    font: 22px Georgia;
+    margin: 0;
+    color: var(--wine)
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #50454a;
+    min-width: 0
+}
+
+input,
+select,
+output,
+.prefix {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+    width: 100%;
+    min-width: 0;
+    border-radius: 8px;
+    border: 1px solid #dcd6d3;
+    height: 43px;
+    padding: 0 11px;
+    color: #31282a;
+    background: white;
+    font: 15px Arial
+}
+
+.prefix {
+    color: #86767c;
+    padding-right: 0
+}
+
+.prefix input {
+    margin: 0;
+    border: 0;
+    padding-left: 4px;
+    height: 100%
+}
+
+input:focus,
+select:focus,
+.prefix:focus-within {
+    outline: 2px solid #ba849a
+}
+
+.prefix input:focus {
+    outline: none
+}
+
+output,
+.summary {
+    background: #f8f1f3;
+    color: var(--wine);
+    border: none
+}
+
+.summary {
+    padding: 18px;
+    border-radius: 10px
+}
+
+b {
+    text-align: right
+}
+
+aside {
+    position: sticky;
+    top: 98px;
+    display: flex;
+    flex-direction: column;
+    align-items: center
+}
+
+.caption,
+canvas {
+    width: min(100%, max(350px, calc((100vh - 167px)*.707)))
+}
+
+.caption {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin: 10px 0 15px
+}
+
+.caption span:before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #418066;
+    border-radius: 50%;
+    margin-right: 8px
+}
+
+.caption small {
+    color: #766b6e;
+    font-weight: normal
+}
+
+canvas {
+    background: white;
+    box-shadow: 0 6px 28px #46362716;
+    border: 1px solid #e9e3df;
+    height: auto
+}
+
+@media(max-width:820px) {
+    main {
+        display: block;
+        max-width: 570px
+    }
+
+    aside {
+        position: static
+    }
+
+    canvas,
+    .caption {
+        width: 100%
+    }
+
+    section {
+        padding: 17px
+    }
+
+    .brand svg {
+        display: none
+    }
+
+    .brand {
+        font-size: 16px;
+        letter-spacing: 1px
+    }
+
+    .brand small {
+        font-size: 8px;
+        letter-spacing: 1px
+    }
+
+    button {
+        font-size: 13px;
+        padding: 12px 9px
+    }
+
+    .bar {
+        gap: 3px;
+        height: 66px
+    }
+
+    input,
+    select {
+        font-size: 16px;
+        padding: 0 6px
+    }
+}
+
+@media(max-width:420px) {
+    section {
+        grid-template-columns: 1fr
+    }
+
+    .bar svg {
+        display: none
+    }
+}
